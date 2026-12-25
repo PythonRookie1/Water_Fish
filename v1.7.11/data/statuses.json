@@ -1,0 +1,64 @@
+{
+  "version": "v1.3.0",
+  "statuses": [
+    {
+      "id": "tilting",
+      "name": "上头",
+      "icon": "🔥",
+      "duration": 2,
+      "stackable": false,
+      "maxStacks": 1,
+      "trigger": "loseStreak>=2 或 hp<20%",
+      "desc": "更容易强杀与开牌，但判断变形",
+      "modifiers": {
+        "uAgg": 0.12, "uSafe": -0.04, "uNorm": -0.03, "T": -0.05,
+        "strongKillMinS": -0.05, "openBias": 0.08, "walkBelieveBias": -0.05,
+        "actionWeight": { "强杀": 1.2, "自杀": 0.8 }
+      }
+    },
+    {
+      "id": "confident",
+      "name": "顺风",
+      "icon": "✨",
+      "duration": 2,
+      "stackable": true,
+      "maxStacks": 2,
+      "trigger": "winStreak>=2",
+      "desc": "手感正顺，更敢主动出手",
+      "modifiers": {
+        "uAgg": 0.05, "uNorm": 0.04, "T": -0.02,
+        "openBias": 0.04, "allKillBias": 0.05,
+        "actionWeight": { "杀": 1.1 }
+      }
+    },
+    {
+      "id": "cautious",
+      "name": "谨慎",
+      "icon": "🛡",
+      "duration": 1,
+      "stackable": false,
+      "maxStacks": 1,
+      "trigger": "被走杀或开牌输掉",
+      "desc": "先保命，倾向走水",
+      "modifiers": {
+        "uAgg": -0.08, "uSafe": 0.1, "T": 0.04, "openBias": -0.06,
+        "actionWeight": { "走水": 1.25, "强杀": 0.7 }
+      }
+    },
+    {
+      "id": "desperate",
+      "name": "背水",
+      "icon": "⚡",
+      "duration": 2,
+      "stackable": false,
+      "maxStacks": 1,
+      "trigger": "hp<20%",
+      "desc": "酒量见底，孤注一掷",
+      "modifiers": {
+        "uAgg": 0.1, "uSafe": -0.08, "strongKillMinS": -0.08,
+        "openBias": 0.05, "allKillBias": 0.06, "walkBelieveBias": 0.08,
+        "actionWeight": { "强杀": 1.3, "走水": 0.8 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" type="image/png" href="assets/icon.png" />
+<title>水鱼 · 夜宵局</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="responsive.css" id="css-responsive" />
+<link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 起始界面 ================= -->
+  <section id="screen-start" class="screen is-active">
+    <div class="bg-photo"></div>
+    <div class="bg-vignette"></div>
+
+    <div class="start-wrap">
+      <div class="brand-block">
+        <div class="brand-eyebrow">夜宵摊 · 酒桌扑克 <span class="ver-chip">v1.7.11</span></div>
+        <h1 class="game-title">水<span>鱼</span></h1>
+        <p class="game-sub">四张牌，摆头尾。头硬尾狠，喝到对手认输。</p>
+      </div>
+
+      <div class="setup-panel">
+        <div class="setup-row">
+          <div class="setup-label">
+            <span class="ico">👥</span>
+            <div><b>游玩人数</b><small>含你自己 · 3~10 人</small></div>
+          </div>
+          <div class="seg" id="opt-players"></div>
+        </div>
+
+        <div class="setup-row">
+          <div class="setup-label">
+            <span class="ico">🂡</span>
+            <div><b>扑克套数</b><small>1~6 套 · 每套 54 张</small></div>
+          </div>
+          <div class="seg" id="opt-decks"></div>
+        </div>
+
+        <div class="setup-row">
+          <div class="setup-label">
+            <span class="ico">🎩</span>
+            <div><b>是否做庄</b><small>庄家一人对全部闲家</small></div>
+          </div>
+          <div class="seg" id="opt-banker"></div>
+        </div>
+
+        <div class="setup-row">
+          <div class="setup-label">
+            <span class="ico">📱</span>
+            <div><b>界面模式</b><small>桌面 / 移动随时切换</small></div>
+          </div>
+          <div class="seg" id="opt-view"></div>
+        </div>
+
+        <div class="setup-row">
+          <div class="setup-label">
+            <span class="ico">🍶</span>
+            <div><b>酒量范围</b><small>闲家 15~40 · 庄家 40~65（可调）</small></div>
+          </div>
+          <div class="hp-range">
+            <label>闲家 <input type="number" id="hp-xs-min" min="5" max="99" step="1" /> ~ <input type="number" id="hp-xs-max" min="6" max="100" step="1" /></label>
+            <label>庄家 <input type="number" id="hp-bk-min" min="5" max="99" step="1" /> ~ <input type="number" id="hp-bk-max" min="6" max="100" step="1" /></label>
+            <button class="btn-link" id="btn-hp-reset">恢复默认</button>
+          </div>
+        </div>
+
+        <div class="setup-summary" id="setup-summary"></div>
+
+        <button id="btn-start" class="btn-primary big">进入游戏</button>
+        <button id="btn-rules-start" class="btn-link">查看玩法规则</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 游戏界面 ================= -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="top-brand">水鱼<span class="dot">·</span><small>夜宵局</small></div><span class="ver-chip top-ver" title="构建版本">v1.7.11</span>
+      <div class="top-item"><span>局数</span><b id="hud-round">0</b></div>
+      <div class="top-item bet">
+        <span>本局下酒</span>
+        <div class="seg mini" id="opt-bet"></div>
+      </div>
+      <div class="top-item"><span>牌堆</span><b id="hud-shoe">0</b></div>
+      <div class="top-spacer"></div>
+      <button class="btn-ghost" id="btn-view">模式 · 桌面</button>
+      <button class="btn-ghost" id="btn-zoom" title="界面缩放：自适应 / 手动档位 100%·90%·80%·70%·60%">缩放 · 自适应</button>
+      <button class="btn-ghost" id="btn-anim">动画 · 开</button>
+      <button class="btn-ghost" id="btn-fast">结算 · 逐笔</button>
+      <button class="btn-ghost" id="btn-rules">说明</button>
+      <button class="btn-ghost" id="btn-restart">重开</button>
+    </header>
+
+    <div class="game-body">
+      <section class="table-area">
+        <div class="opponents" id="opponents"></div>
+        <div class="stage" id="stage"></div>
+        <div class="me-panel" id="me-panel"></div>
+        <div class="fx-layer" id="fx-layer"></div>
+      </section>
+
+      <aside class="side-panel" id="side-panel">
+        <h3>战报<button class="log-close" id="btn-log-close" type="button" aria-label="收起战报">✕</button></h3>
+        <div class="log" id="log"></div>
+      </aside>
+    </div>
+
+    <!-- 移动端战报：右侧小把手 + 遮罩，点开后 side-panel 变为抽屉（v1.7.0） -->
+    <button class="log-fab" id="btn-log" type="button" aria-label="打开战报">战报</button>
+    <div class="log-mask" id="log-mask"></div>
+  </section>
+
+  <!-- ================= 规则弹窗 ================= -->
+  <div class="modal" id="modal-rules">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h2>水鱼 · 游戏说明</h2>
+        <button class="modal-close" data-close="modal-rules">✕</button>
+      </div>
+      <div class="rules-tabs">
+        <button class="rules-tab active" data-tab="simple">简易版</button>
+        <button class="rules-tab" data-tab="detail">详细版</button>
+      </div>
+      <div class="modal-body rules-body" id="rules-simple">
+        <p class="rs-lead"><b>基本玩法</b>：每人 4 张牌，自由摆成「头 2 张 + 尾 2 张」，头比头、尾比尾；<b>对子大于非对子</b>，<b>同牌面庄家胜</b>，<b>00 杀水鱼</b>。</p>
+        <p class="rs-lead"><b>胜负判定（V1.7.10）</b>：<b>谁挑起比牌，谁就必须头尾两段都不输才算赢</b>；一胜一负（头赢尾输 / 头输尾赢）判<b>挑起方喝</b>。
+          挑起方＝庄家的强杀 / 全杀 / 走杀；挑起方＝闲家的杀 / 强杀 / 走不信转杀。<br>
+          例：闲家 9 点 / 4 点，庄家 8 点 / 7 点 → 闲家头赢、尾输，庄家挑起（全杀）则<b>庄家喝</b>；若这手是闲家挑起（杀），则<b>闲家喝</b>。</p>
+        <h4>牌大小与花色</h4>
+        <p><b>点数大小</b>：A &gt; K &gt; Q &gt; J &gt; 10 &gt; 9 &gt; 8 &gt; 7 &gt; 6 &gt; 5 &gt; 4 &gt; 3 &gt; 2</p>
+        <p><b>花色大小</b>：♠ 黑桃 &gt; ♥ 红桃 &gt; ♣ 梅花 &gt; ♦ 方块 &gt; 🃏 鬼牌（鬼牌花色最低）</p>
+        <p><b>红色牌怎么比</b>：同为红色时 <b>♥ 红桃 &gt; ♦ 方块</b>；对子点数相同时先比大的那张花色、再比另一张。</p>
+        <h4>鬼牌</h4>
+        <p>· <b>大王 &gt; 小王</b>，共两张；鬼牌要声明变成哪个点数，确认后不能再改。</p>
+        <p>· 鬼牌<b>花色永远最低</b>：♠A + 鬼牌（作对 A）小于 ♠A + ♦A，但大于 ♥A + ♥A。</p>
+        <p>· <b>双鬼对子</b>可变成同一点数成对，但小于任何普通对子；双鬼之间先比大王 / 小王。</p>
+        <p>· 例：<b>2 + 鬼牌</b> 既可作「对 2」，也可作「2 + 7 的 9 点」（鬼牌变 7）。</p>
+        <h4>闲家操作</h4>
+        <p>· <b>自杀</b>：直接认输，喝 1 倍。</p>
+        <p>· <b>走水</b>：求饶。牌<b>盖着</b>不公开，<b>只有庄家能看</b>；庄家看过之后决定「走（同意）」或「走杀」，<b>决定完才明牌</b>。庄家同意后你若反悔，可<b>走不信</b>转为杀，直接明牌比较（2 倍）。</p>
+        <p>· <b>杀</b>：盖牌挑战，庄家可选开或不开；开牌 2 倍，不开则庄家喝 1 倍（你的牌一直盖到下一局）。</p>
+        <p>· <b>强杀</b>：一按下<b>双方立刻明牌</b>，强制按 3 倍比较；闲家可以看着庄家的牌况<b>重新摆位</b>应战。庄家可专门重摆一套牌组应战。</p>
+        <p>· <b>走不信</b>：庄家放走后不信，直接明牌比较（2 倍）。</p>
+        <h4>庄家操作</h4>
+        <p>· <b>走</b>：看牌后同意走水，双方不喝，随后明牌。</p>
+        <p>· <b>走杀</b>：不同意走水，明牌比大小，1 倍。</p>
+        <p>· <b>杀</b>：对未走水闲家开牌 1 倍。</p>
+        <p>· <b>强杀</b>：对盖牌的「杀」或走不信转杀的闲家，强制开牌 3 倍；闲家可重新摆牌应战。</p>
+        <p>· <b>全杀</b>：明牌逐闲家比，3 倍；被全杀的闲家可重新摆牌应战。</p>
+        <p>· <b>不开</b>：对闲家盖牌杀不翻开，庄家自己喝 1 倍；闲家的牌保持盖着，一直保持到下一局。</p>
+        <p class="rs-more">想看头尾摆法、倍率表与完整细则，点上方「详细版」。</p>
+      </div>
+      <div class="modal-body rules-body" id="rules-detail" hidden>
+        <h4>一、牌序与花色</h4>
+        <p>大小顺序：<b>A &gt; K &gt; Q &gt; J &gt; 10 &gt; 9 &gt; 8 &gt; 7 &gt; 6 &gt; 5 &gt; 4 &gt; 3 &gt; 2</b></p>
+        <p>花色顺序：<b>♠ 黑桃 &gt; ♥ 红桃 &gt; ♣ 梅花 &gt; ♦ 方块</b>（鬼牌花色最低）</p>
+
+        <h4>二、摆牌</h4>
+        <p>每人 4 张牌，前两张为<b>头</b>，后两张为<b>尾</b>，庄闲比牌按「头比头、尾比尾」。摆牌阶段可自由换位（拖拽或点击），<b>确认后不可再改，鬼牌变点也不可再改</b>。</p>
+        <p>摆牌必须满足 <b>头 ≥ 尾</b>：头 &lt; 尾 不能确定；头 &gt; 尾 合法；<b>头 = 尾 仅在两头牌面（点数与花色）完全一致时允许</b>。</p>
+
+        <h4>三、两牌组合</h4>
+        <p><b>对子 &gt; 非对子</b>。例：对 2 &gt; ♠A + ♠8。</p>
+        <p><b>对子</b>：先比对子点数；点数相同比最大花色，再比第二张花色，全同则平局。例：♠Q♠Q &gt; ♥Q♦Q，♠Q♣Q &gt; ♠Q♦Q。</p>
+        <p><b>非对子</b>：点数相加取个位（K/Q/J/10 算 10 点，A 算 1 点），先比点数大小；点数相同则比牌面：A+8 &gt; 9+10，9+K &gt; 9+Q，♠A♠8 &gt; ♠A♥8，♠A♦8 &gt; ♥A♠8。</p>
+        <p><b>鬼牌</b>：大王 &gt; 小王。鬼牌参与组合时必须声明变化点数，花色最低（低于方块）。例：2+鬼牌 可作「对 2」或「2+7 的 9 点」；♠A+鬼牌（对 A）&lt; ♠A+♦A，但 ♠A+鬼牌 &gt; ♥A+♥A。</p>
+        <p><b>双鬼对子</b>：两张鬼牌可变同点组成对子。同为双鬼对子时，先比大王/小王，再比第二张鬼牌；因鬼牌花色最低，双鬼对子小于普通对子。</p>
+
+        <h4>四、特殊规则</h4>
+        <p><b>庄大于闲</b>：牌面完全相同时庄家赢（头比较、尾比较及整体结算均适用）。</p>
+        <p><b>00 杀水鱼</b>：水鱼 = 头尾都是对子；00 = 头尾都是非对子且都是 0 点（如 6 4 K 10）。<b>00 方无条件战胜水鱼方</b>——闲家 00 杀庄家水鱼则闲胜，庄家 00 杀闲家水鱼则庄胜。</p>
+
+        <h4>五、开局操作</h4>
+        <p><b>闲家</b>：<br>
+          · 自杀（认输）：直接喝 1 倍底酒<br>
+          · 走水（求饶）：<b>牌盖着</b>交给庄家，只有庄家能看；他决定「走」或「走杀」之后才明牌（走＝双方不喝，走杀＝1 倍）<br>
+          · 杀：<b>盖牌提交</b>，庄家决定「开」或「不开」<br>
+          &nbsp;&nbsp;— 不开：牌不揭示，<b>庄家喝 1 倍</b>，你不喝<br>
+          &nbsp;&nbsp;— 开：双方亮牌比较，你头尾都赢则庄家喝 2 倍，否则你喝 2 倍<br>
+          · 强杀：庄家可重新摆牌（可只针对你换一套牌组），随后<b>强制开牌</b>，赢 3 倍 / 输 3 倍（没有「不开」选项）<br>
+          · 走不信：庄家放你走后反悔，双方牌面已互见，<b>直接明牌比较</b>（2 倍），不再盖牌、不再问开不开</p>
+        <p><b>庄家</b>：<br>
+          · 走：放走水的闲家走，双方不喝<br>
+          · 走杀：仅对走水闲家使用——不放走，比牌定输赢（1 倍）<br>
+          · 开 / 不开：只对闲家的「杀」出现。开＝按 2 倍比较；不开＝直接喝 1 倍，对方牌不揭示<br>
+          · 庄家强杀：对已盖牌的「杀」、或「走不信」转成比较的闲家，可以不按常理直接<b>强杀</b>——
+          强制开牌，输赢都按 3 倍计算；被强杀的闲家可以<b>重新摆牌应战</b><br>
+          · 应强杀：闲家强杀时开牌比较（3 倍）。可以沿用原牌组，也可以<b>专门重摆一套</b>只用来应这一次强杀<br>
+          · 全杀：明牌对<b>所有尚未结算</b>的闲家开杀，逐一比较（3 倍/每人）；被全杀的闲家可<b>重新摆牌应战</b></p>
+        <p><b>多套牌组</b>：同一手 4 张牌可以摆出多套并存的牌组——<b>牌组 A</b> 对普通闲家，<b>牌组 B / C…</b> 分别用来应某个强杀闲家（或被全杀时自用），互不覆盖；结算时按对手取对应牌组比较。</p>
+        <p><b>倍率表</b>：自杀 1×（闲喝）｜走水·走 0｜走水·走杀 1×｜杀·不开 1×（庄喝）｜杀·开 2×｜强杀 3×｜走不信 同「杀」｜全杀 3×。</p>
+        <p><b>逐笔结算</b>：每次开牌立即扣减酒量、更新血条；庄家一旦被喝到 0，本局剩余闲家不再结算。</p>
+
+        <h4>六、动画</h4>
+        <p>自杀 / 走水 / 杀 / 强杀 / 开牌 / 不开 / 喝酒 / 退场都有动画；顶栏 <b>「动画」</b> 按钮可在 <b>开 / 快 / 关</b> 之间切换，关闭后直接显示结果与酒量变化，结算结果完全一致。</p>
+        <p>动画只是表现层：播放期间会锁住操作，播放完才进入下一步；结算逐笔播放，庄家退场后立即停止。</p>
+        <p><b>快速结算</b>：顶栏「结算 · 逐笔 / 结算 · 快速」切换。切到<b>快速</b>后不再逐笔播放动画与停顿，摆牌、宣布操作后直接弹出本局最终结算与喝酒汇总；倍率、扣酒量与正常模式完全一致，选择会记住。</p>
+
+        <h4>七、酒量</h4>
+        <p>酒量上限：闲家默认 15~40 杯，庄家默认 40~65 杯（开局可在「酒量范围」中调整，5~100），随机整数；<b>初始酒量 = 上限</b>。每局按下酒值 × 倍率扣减酒量，<b>酒量到 0 即退场</b>。你做闲家把庄家喝退，或你坐庄把所有闲家喝退，即为胜利并结算回合数；<b>自己喝到 0 就是失败（喝咩了）</b>。</p>
+
+        <h4>八、界面缩放</h4>
+        <p><b>自适应（默认）</b>：桌面布局按 1280×800 的版心排布，窗口比它窄或矮时，整个界面<b>等比缩小</b>，所以对手座位永远是设计尺寸，不会挤在一起；窗口变大则等比放大（上限 160%）。</p>
+        <p><b>手动档位</b>：顶栏「缩放」按钮循环切换 —— <b>自适应 → 100% → 90% → 80% → 70% → 60%</b>，选择会记住，下次打开沿用。手动档位同样可用来解决分屏 / 小窗口下界面拥挤。</p>
+        <p>移动模式（手机竖屏布局）本身自适应排布，不再叠加缩放，「缩放」按钮在该模式下隐藏。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 选择弹窗 ================= -->
+  <div class="modal" id="modal-prompt">
+    <div class="modal-box small">
+      <h2 id="prompt-title">提示</h2>
+      <p id="prompt-text"></p>
+      <div class="prompt-actions" id="prompt-actions"></div>
+    </div>
+  </div>
+
+  <!-- ================= 本局结果 ================= -->
+  <div class="modal" id="modal-result">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h2 id="result-title">本局结算</h2>
+        <button class="modal-close" data-close="modal-result">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="result-banker" id="result-banker"></div>
+        <div class="result-cols">
+          <div class="result-list" id="result-list"></div>
+          <aside class="result-summary" id="result-summary"></aside>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="result-tip" id="result-tip"></span>
+        <button class="btn-primary" id="btn-next-round">下一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 终局 ================= -->
+  <div class="modal" id="modal-over">
+    <div class="modal-box small center">
+      <div class="over-emoji" id="over-emoji">🏆</div>
+      <div class="over-art" id="over-art" hidden></div>
+      <h2 id="over-title">胜利</h2>
+      <p id="over-text"></p>
+      <div class="prompt-actions">
+        <button class="btn-primary" id="btn-again">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="persona-tip" class="persona-tip" aria-hidden="true"></div>
+<script src="data/data.js"></script>
+<script src="data/pairPowerDist.js"></script>
+<script src="data/handScoreTable.js"></script>
+<script src="js/cards.js"></script>
+<script src="modules/persona.js"></script>
+<script src="modules/status.js"></script>
+<script src="modules/hand-score.js"></script>
+<script src="modules/placement.js"></script>
+<script src="modules/radar.js"></script>
+<script src="modules/decision.js"></script>
+<script src="modules/format.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

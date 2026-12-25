@@ -1,0 +1,34 @@
+{
+  "version": "v1.3.0",
+  "axes": ["A", "B", "E", "R", "D", "C"],
+  "axisNames": {
+    "A": "攻击性",
+    "B": "诈唬倾向",
+    "E": "情绪稳定",
+    "R": "风险偏好",
+    "D": "疑心",
+    "C": "酒量胆量"
+  },
+  "presets": [
+    { "id": "brute", "name": "莽夫", "desc": "见谁都敢杀，酒量越好越凶", "persona": { "A": 0.9, "B": 0.35, "E": 0.3, "R": 0.85, "D": 0.35, "C": 0.8 } },
+    { "id": "fox", "name": "老狐狸", "desc": "牌不一定大，但很喜欢诈", "persona": { "A": 0.45, "B": 0.85, "E": 0.8, "R": 0.55, "D": 0.8, "C": 0.5 } },
+    { "id": "coward", "name": "怂包", "desc": "能走就走，绝不硬拼", "persona": { "A": 0.15, "B": 0.2, "E": 0.55, "R": 0.15, "D": 0.3, "C": 0.3 } },
+    { "id": "gambler", "name": "赌徒", "desc": "风险和收益一起算", "persona": { "A": 0.7, "B": 0.6, "E": 0.4, "R": 0.95, "D": 0.5, "C": 0.75 } },
+    { "id": "steady", "name": "稳健派", "desc": "按牌力办事，不上头", "persona": { "A": 0.4, "B": 0.3, "E": 0.85, "R": 0.35, "D": 0.5, "C": 0.45 } },
+    { "id": "deathwish", "name": "赌命型", "desc": "大不了喝趴下", "persona": { "A": 0.8, "B": 0.7, "E": 0.2, "R": 1.0, "D": 0.6, "C": 0.95 } },
+    { "id": "balanced", "name": "均衡派", "desc": "看情况看对手", "persona": { "A": 0.5, "B": 0.5, "E": 0.6, "R": 0.5, "D": 0.5, "C": 0.5 } },
+    { "id": "trickster", "name": "诈唬精", "desc": "走不走都要让你猜", "persona": { "A": 0.55, "B": 0.95, "E": 0.5, "R": 0.65, "D": 0.7, "C": 0.55 } }
+  ],
+  "roster": [
+    { "id": "ai_01", "name": "阿明", "preset": "steady", "personaHidden": false },
+    { "id": "ai_02", "name": "强哥", "preset": "brute", "personaHidden": false },
+    { "id": "ai_03", "name": "老周", "preset": "fox", "personaHidden": true },
+    { "id": "ai_04", "name": "小美", "preset": "coward", "personaHidden": false },
+    { "id": "ai_05", "name": "阿凯", "preset": "gambler", "personaHidden": false },
+    { "id": "ai_06", "name": "莉莉", "preset": "trickster", "personaHidden": true },
+    { "id": "ai_07", "name": "大飞", "preset": "deathwish", "personaHidden": false },
+    { "id": "ai_08", "name": "老吴", "preset": "balanced", "personaHidden": false },
+    { "id": "ai_09", "name": "琳达", "preset": "fox", "personaHidden": true }
+  ],
+  "human": { "id": "you", "name": "你", "preset": "balanced", "personaHidden": false }
+}

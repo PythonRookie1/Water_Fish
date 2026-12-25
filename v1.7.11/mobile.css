@@ -1,0 +1,130 @@
+/* 本文件由 tools/build-mobile-css.js 生成：强制移动模式样式（body.force-mobile）
+   与 styles.css 中 V1.3.4 手机 @media 规则一一对应。修改手机样式请先改 styles.css 再重跑本脚本。 */
+
+/* 宽屏强制移动模式时，画面限宽居中，模拟手机比例 */
+body.force-mobile .start-wrap,
+body.force-mobile .game-body { max-width: 480px; margin-left: auto; margin-right: auto; width: 100%; }
+body.force-mobile .topbar { flex-wrap: wrap; }
+body.force-mobile .game-body { grid-template-columns: minmax(0, 1fr); }
+
+body.force-mobile { overflow-x: hidden; }
+body.force-mobile .topbar { gap: 6px 10px; padding: 6px 10px; }
+body.force-mobile .top-brand { font-size: 14px; letter-spacing: .1em; }
+body.force-mobile .top-brand small { font-size: 10px; }
+body.force-mobile .top-brand .ver-chip { font-size: 9px; padding: 1px 6px; }
+body.force-mobile .top-item { font-size: 11px; gap: 5px; }
+body.force-mobile .top-item b { font-size: 13px; }
+body.force-mobile .top-item.bet { order: 9; width: 100%; }
+body.force-mobile .top-item.bet .seg { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+body.force-mobile .top-item.bet .seg button { padding: 5px 7px; font-size: 11px; min-width: 32px; }
+body.force-mobile .btn-ghost { padding: 6px 9px; font-size: 11px; }
+body.force-mobile .game-body { padding: 8px 10px 12px; gap: 8px; }
+body.force-mobile .table-area { grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; overflow-y: visible; }
+body.force-mobile .opponents { grid-template-columns: repeat(auto-fill, minmax(min(44vw, 168px), 1fr)); gap: 8px; overflow-y: visible; align-content: start; }
+body.force-mobile .opp { padding: 7px 8px; gap: 6px; min-height: 0; border-radius: 10px; }
+body.force-mobile .opp .opp-cards { gap: 4px; min-height: 0; }
+body.force-mobile .card.sm { width: 34px; height: 50px; border-radius: 5px; }
+body.force-mobile .card.sm .r { font-size: 13px; }
+body.force-mobile .card.sm .s { font-size: 11px; }
+body.force-mobile .card.sm.joker .r { font-size: 10px; }
+body.force-mobile .card.sm.joker .s { font-size: 12px; }
+body.force-mobile .opponents .opp .card.sm {
+width: clamp(30px, 7.6vw, 34px);
+height: calc(clamp(30px, 7.6vw, 34px) * 1.4);
+}
+body.force-mobile .opponents .opp .card.sm .r { font-size: clamp(11px, 2.9vw, 13px); }
+body.force-mobile .opponents .opp .card.sm .s { font-size: clamp(9px, 2.4vw, 11px); }
+body.force-mobile .opp-top { gap: 6px; }
+body.force-mobile .opp-name { font-size: 12px; }
+body.force-mobile .opp-nums { font-size: 9.5px; }
+body.force-mobile .opp-status .tag { font-size: 9.5px; padding: 1px 6px; }
+body.force-mobile .stage { padding: 6px 8px; font-size: 12px; }
+body.force-mobile .me-panel { padding: 8px 10px 10px; border-radius: 12px; position: static; }
+body.force-mobile .me-head { gap: 8px; margin-bottom: 8px; }
+body.force-mobile .me-avatar { width: 32px; height: 32px; font-size: 17px; border-radius: 9px; }
+body.force-mobile .me-info { min-width: 0; }
+body.force-mobile .me-name { font-size: 12.5px; }
+body.force-mobile .me-stam { width: 100%; }
+body.force-mobile .me-stam .nums { font-size: 9.5px; }
+body.force-mobile .me-body { gap: 10px; }
+body.force-mobile .hand-area { min-width: 0; }
+body.force-mobile .slot-group { min-width: 0; }
+body.force-mobile .group-title { font-size: 9.5px; margin-bottom: 4px; }
+body.force-mobile .card-row, body.force-mobile .slot-row { gap: 4px; }
+body.force-mobile .card { width: 52px; height: 76px; border-radius: 7px; }
+body.force-mobile .card .r { font-size: 19px; }
+body.force-mobile .card .s { font-size: 16px; }
+body.force-mobile .card.joker .r { font-size: 12px; }
+body.force-mobile .card.joker .s { font-size: 15px; }
+body.force-mobile .slot { width: 52px; height: 76px; border-radius: 7px; font-size: 11px; }
+body.force-mobile .hand-area .hint { padding-top: 8px; }
+body.force-mobile .action-area { min-width: 100%; align-items: stretch; gap: 6px; }
+body.force-mobile .act-row { justify-content: flex-start; gap: 6px; }
+body.force-mobile .btn-act { padding: 9px 12px; font-size: 12px; min-height: 38px; }
+body.force-mobile .btn-act.sm { padding: 7px 10px; font-size: 11px; min-height: 34px; }
+body.force-mobile .hint { font-size: 11px; }
+body.force-mobile .modal { padding: 10px; }
+body.force-mobile .modal-box, body.force-mobile .modal-box.wide, body.force-mobile .modal-box.small { width: 100%; max-height: 88vh; padding: 12px; border-radius: 12px; }
+body.force-mobile .modal-body { font-size: 12px; line-height: 1.7; }
+body.force-mobile .result-row { padding: 7px 8px; }
+body.force-mobile .result-row .rr-mid { font-size: 11px; }
+body.force-mobile .result-row .rr-cups { font-size: 12px; }
+body.force-mobile .start-wrap { padding: 20px 12px 30px; gap: 14px; }
+body.force-mobile .game-title { font-size: 34px; }
+body.force-mobile .setup-panel { width: 100%; padding: 14px; }
+body.force-mobile .seg { flex-wrap: wrap; }
+body.force-mobile .seg button { padding: 8px 12px; font-size: 12px; min-height: 36px; }
+body.force-mobile .persona-tip { max-width: 92vw; }
+body.force-mobile .opponents { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+body.force-mobile .card { width: 46px; height: 68px; }
+body.force-mobile .slot { width: 46px; height: 68px; }
+body.force-mobile .card.sm { width: 30px; height: 44px; }
+body.force-mobile .btn-act { padding: 8px 10px; font-size: 11.5px; }
+body.force-mobile .table-area { grid-template-rows: auto minmax(0, 1fr) auto; }
+body.force-mobile .opponents {
+display: grid;
+position: static;
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+gap: 8px;
+min-height: 0;
+overflow-y: visible;
+align-content: start;
+}
+body.force-mobile .opp-seat { display: contents; }
+body.force-mobile .opponents .opp { width: auto; border-radius: 16px; }
+body.force-mobile .table-round, body.force-mobile .seat-me { display: none; }
+body.force-mobile #screen-game.is-active { height: 100vh; height: 100dvh; }
+body.force-mobile .game-body { display: flex; flex-direction: column; flex: 1; min-height: 0; z-index: auto; }
+body.force-mobile .table-area { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; gap: 8px; }
+body.force-mobile .opponents { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
+body.force-mobile .stage { flex: none; }
+body.force-mobile .me-panel { flex: none; }
+body.force-mobile #btn-zoom { display: none; }
+body.force-mobile .log-fab {
+display: block; position: fixed; right: 0; top: 40%; z-index: 55;
+writing-mode: vertical-rl; letter-spacing: .2em;
+padding: 12px 5px; font-size: 11px;
+border: 1px solid #e4cfa4; border-right: none;
+border-radius: 10px 0 0 10px;
+background: #fff8ea; color: #8a5a22;
+box-shadow: -2px 2px 8px rgba(140, 100, 50, .18);
+}
+body.force-mobile .side-panel {
+display: flex; position: fixed; top: 0; right: 0; bottom: 0;
+width: 82vw; max-width: 320px; z-index: 70;
+transform: translateX(105%); visibility: hidden;
+transition: transform .25s ease, visibility .25s;
+border-radius: 0; box-shadow: -6px 0 24px rgba(80, 55, 25, .2);
+}
+body.force-mobile #screen-game.log-open .side-panel { transform: none; visibility: visible; }
+body.force-mobile .log-mask {
+display: block; position: fixed; inset: 0; z-index: 65;
+background: rgba(60, 40, 20, .35);
+opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+body.force-mobile #screen-game.log-open .log-mask { opacity: 1; pointer-events: auto; }
+body.force-mobile .log-close {
+display: inline-block; float: right; margin: -2px 0 0;
+padding: 2px 8px; font-size: 12px; line-height: 1.4;
+border: none; background: transparent; color: inherit; cursor: pointer;
+}

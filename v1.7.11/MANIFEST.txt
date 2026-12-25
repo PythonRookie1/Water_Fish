@@ -1,0 +1,61 @@
+# 水鱼 · 夜宵局 v1.7.11 发布包清单
+# 生成时间：2026-12-25T05:51:57.389Z
+# 文件数：56　合计：22.64 MB
+# 用法：解压后双击 index.html，或 python start_server.py 后访问 http://127.0.0.1:8123/
+
+7cb311f1d1c88468     107637  assets/app.ico
+81c3a83a64e83381      10713  assets/avatars/ai_01.jpg
+bd530b546b55c89a      14311  assets/avatars/ai_02.jpg
+11daef3528942819      13962  assets/avatars/ai_03.jpg
+2eb45cade9d84f8c      14982  assets/avatars/ai_04.jpg
+bb28e5dab2586c87      13272  assets/avatars/ai_05.jpg
+21b8cb65fa6768c7      12862  assets/avatars/ai_06.jpg
+4ce712b45cc5ff09      11004  assets/avatars/ai_07.jpg
+65a283c79d5b082d      13895  assets/avatars/ai_08.jpg
+457440c4a79ec8e0      14149  assets/avatars/ai_09.jpg
+8ed9f2de0af89713      10989  assets/avatars/you.jpg
+ab5e45c1df1b0662     364044  assets/bg-night-market.jpg
+25d83f14739ec621      10778  assets/food/beer.jpg
+19863e05d8a140e1      16507  assets/food/skewer.jpg
+3d02ea2d328be288      11831  assets/food/snacks.jpg
+5adde84ecffa420c      66280  assets/icon.png
+24dcefc692804f0b       3721  data/actionCases.json
+e5b44ebf12c088f0       6389  data/data.js
+cf010fb09d6c9333   11197825  data/handScoreTable.js
+3f52d8daff1f4515   11197736  data/handScoreTable.json
+b3ec66b32bc05b70      17778  data/pairPowerDist.js
+36d99289a3fb08ee      17690  data/pairPowerDist.json
+13d448ae29464dd3       2398  data/personas.json
+60e6b93be3f59868       1767  data/statuses.json
+58babb8d816796b4      90761  docs/ARCHITECTURE.md
+3980f0bd051d5003      81188  docs/CHANGELOG.md
+8c3aee7b147688ce      16321  docs/FILE_GUIDE.md
+b576aad3495045c8      16068  docs/GAMEPLAY_LOGIC.md
+d8ecc571d0069b96      27337  docs/RUNBOOK.md
+b44a968b76ae8f30      17462  index.html
+e05655fb2e1e01b5       1485  js/ai.js
+c31afede3c809c78       9219  js/cards.js
+a2646169055f6cfe      48000  js/game.js
+c934df0e24686d6a      61722  js/ui.js
+43930f730429a10b       7622  mobile.css
+351df001f60fffe9      11206  modules/decision.js
+4dd609c9ba2e8d34       3342  modules/format.js
+b75e1cd53a39d7a0       5492  modules/hand-score.js
+6c4bdad519b200db       2396  modules/persona.js
+94e90bc8c0ee5046       8411  modules/placement.js
+2e00fa9728cd06eb       3075  modules/radar.js
+492e88ead13abf63       3266  modules/status.js
+682192d4c90c8fca      30419  README.md
+5570141eec61926c       7616  responsive.css
+4b4990b7f399e280       6917  start_server.py
+258c7bbbbb5475f6      79726  styles.css
+3782a58309dee919       4182  tools/build-data.js
+bef63fdb7e91e07d       2676  tools/build-mobile-css.js
+e0f68149b100b753        113  tools/exe-pack/双击-打包EXE.bat
+ccec497508c040fa       2090  tools/exe-pack/build-exe.ps1
+7a0c892f826645b9        228  tools/github-pack/双击-生成GitHub上传包.bat
+5bbd23bad04b7e5a       5340  tools/github-pack/build-github.js
+b422d2aabaed2b3f       2306  tools/launcher/build.ps1
+3ef954ac17297719      11799  tools/launcher/Launcher.cs
+89818546f5970c2d      13346  tools/launcher/MobileLauncher.cs
+1f49cc7995cb5796       5830  tools/README.md

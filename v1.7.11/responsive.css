@@ -1,0 +1,167 @@
+/* ==================== V1.3.4 手机比例适配（仅样式，不改逻辑） ==================== */
+/* ≤560px：手机竖屏。目标：390px 宽可完整游玩，无横向滚动 */
+@media (max-width: 560px) {
+  html, body { overflow-x: hidden; }
+
+  /* 顶栏：压缩间距与字号，允许多行但不占位过高 */
+  .topbar { gap: 6px 10px; padding: 6px 10px; }
+  .top-brand { font-size: 14px; letter-spacing: .1em; }
+  .top-brand small { font-size: 10px; }
+  .top-brand .ver-chip { font-size: 9px; padding: 1px 6px; }
+  .top-item { font-size: 11px; gap: 5px; }
+  .top-item b { font-size: 13px; }
+  .top-item.bet { order: 9; width: 100%; }
+  .top-item.bet .seg { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .top-item.bet .seg button { padding: 5px 7px; font-size: 11px; min-width: 32px; }
+  .btn-ghost { padding: 6px 9px; font-size: 11px; }
+
+  /* 桌面边栏（战报）在 ≤1080px 已隐藏，这里收紧主体留白 */
+  .game-body { padding: 8px 10px 12px; gap: 8px; }
+  /* 对手区与我的面板按内容紧凑排列，中间桌面区吸收剩余高度，不再把三行撑开 */
+  .table-area { grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; overflow-y: visible; }
+
+  /* 对手区：两列紧凑卡，四张小明牌刚好放下 */
+  .opponents { grid-template-columns: repeat(auto-fill, minmax(min(44vw, 168px), 1fr)); gap: 8px; overflow-y: visible; align-content: start; }
+  .opp { padding: 7px 8px; gap: 6px; min-height: 0; border-radius: 10px; }
+  .opp .opp-cards { gap: 4px; min-height: 0; }
+  .card.sm { width: 34px; height: 50px; border-radius: 5px; }
+  .card.sm .r { font-size: 13px; }
+  .card.sm .s { font-size: 11px; }
+  .card.sm.joker .r { font-size: 10px; }
+  .card.sm.joker .s { font-size: 12px; }
+  /* V1.7.3 手机端牌面随屏宽缩放（选择器权重高于 styles.css 的桌面变量）
+     上限 34px：保证 4 张牌 + 间距仍能放进两列面板里 */
+  .opponents .opp .card.sm {
+    width: clamp(30px, 7.6vw, 34px);
+    height: calc(clamp(30px, 7.6vw, 34px) * 1.4);
+  }
+  .opponents .opp .card.sm .r { font-size: clamp(11px, 2.9vw, 13px); }
+  .opponents .opp .card.sm .s { font-size: clamp(9px, 2.4vw, 11px); }
+  .opp-top { gap: 6px; }
+  .opp-name { font-size: 12px; }
+  .opp-nums { font-size: 9.5px; }
+  .opp-status .tag { font-size: 9.5px; padding: 1px 6px; }
+
+  /* 舞台提示 */
+  .stage { padding: 6px 8px; font-size: 12px; }
+
+  /* 我的面板：手牌 + 头尾槽 + 操作区纵向排布 */
+  .me-panel { padding: 8px 10px 10px; border-radius: 12px; position: static; }
+  .me-head { gap: 8px; margin-bottom: 8px; }
+  .me-avatar { width: 32px; height: 32px; font-size: 17px; border-radius: 9px; }
+  .me-info { min-width: 0; }
+  .me-name { font-size: 12.5px; }
+  .me-stam { width: 100%; }
+  .me-stam .nums { font-size: 9.5px; }
+  .me-body { gap: 10px; }
+  .hand-area { min-width: 0; }
+  .slot-group { min-width: 0; }
+  .group-title { font-size: 9.5px; margin-bottom: 4px; }
+  .card-row, .slot-row { gap: 4px; }
+  .card { width: 52px; height: 76px; border-radius: 7px; }
+  .card .r { font-size: 19px; }
+  .card .s { font-size: 16px; }
+  .card.joker .r { font-size: 12px; }
+  .card.joker .s { font-size: 15px; }
+  .slot { width: 52px; height: 76px; border-radius: 7px; font-size: 11px; }
+  .hand-area .hint { padding-top: 8px; }
+
+  /* 操作按钮：整行排列，触控高度 ≥38px */
+  .action-area { min-width: 100%; align-items: stretch; gap: 6px; }
+  .act-row { justify-content: flex-start; gap: 6px; }
+  .btn-act { padding: 9px 12px; font-size: 12px; min-height: 38px; }
+  .btn-act.sm { padding: 7px 10px; font-size: 11px; min-height: 34px; }
+  .hint { font-size: 11px; }
+
+  /* 弹窗：铺满且便于滚动 */
+  .modal { padding: 10px; }
+  .modal-box, .modal-box.wide, .modal-box.small { width: 100%; max-height: 88vh; padding: 12px; border-radius: 12px; }
+  .modal-body { font-size: 12px; line-height: 1.7; }
+  .result-row { padding: 7px 8px; }
+  .result-row .rr-mid { font-size: 11px; }
+  .result-row .rr-cups { font-size: 12px; }
+
+  /* 起始页 */
+  .start-wrap { padding: 20px 12px 30px; gap: 14px; }
+  .game-title { font-size: 34px; }
+  .setup-panel { width: 100%; padding: 14px; }
+  .seg { flex-wrap: wrap; }
+  .seg button { padding: 8px 12px; font-size: 12px; min-height: 36px; }
+
+  /* 六角图浮层不超出屏幕 */
+  .persona-tip { max-width: 92vw; }
+}
+
+/* ≤380px：超小屏略收一档，仍保证牌面可读 */
+@media (max-width: 380px) {
+  .opponents { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .card { width: 46px; height: 68px; }
+  .slot { width: 46px; height: 68px; }
+  .card.sm { width: 30px; height: 44px; }
+  .btn-act { padding: 8px 10px; font-size: 11.5px; }
+}
+
+/* ==================== V1.4.0 手机：酒桌围坐退回双列网格 ==================== */
+@media (max-width: 560px) {
+  .table-area { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .opponents {
+    display: grid;
+    position: static;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    min-height: 0;
+    overflow-y: visible;
+    align-content: start;
+  }
+  .opp-seat { display: contents; }
+  .opponents .opp { width: auto; border-radius: 16px; }
+  .table-round, .seat-me { display: none; }
+}
+
+/* ==================== V1.7.0 手机竖屏 App 布局 + 战报抽屉 ==================== */
+@media (max-width: 560px) {
+  /* 整屏高度分配：顶栏 / 对手区(弹性滚动) / 舞台条(自然高) / 我的面板(沉底)
+     修复旧版把 .stage 设为 1fr 导致舞台条被撑成大白框的问题 */
+  #screen-game.is-active { height: 100vh; height: 100dvh; }
+  /* z-index:auto：解除 .game-body 的堆叠上下文，否则抽屉 z70 会被困在其中，
+     被 #screen-game 级的 .log-mask(65) 与顶栏遮住，导致抽屉空白、✕ 点不到 */
+  .game-body { display: flex; flex-direction: column; flex: 1; min-height: 0; z-index: auto; }
+  .table-area { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; gap: 8px; }
+  .opponents { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
+  .stage { flex: none; }
+  .me-panel { flex: none; }
+
+  /* V1.7.11：移动模式本身自适应排布，隐藏缩放按钮，顶栏不再多挤一行 */
+  #btn-zoom { display: none; }
+
+  /* 战报默认收起：右侧竖排小把手，点开后 side-panel 从右侧滑出 */
+  .log-fab {
+    display: block; position: fixed; right: 0; top: 40%; z-index: 55;
+    writing-mode: vertical-rl; letter-spacing: .2em;
+    padding: 12px 5px; font-size: 11px;
+    border: 1px solid #e4cfa4; border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: #fff8ea; color: #8a5a22;
+    box-shadow: -2px 2px 8px rgba(140, 100, 50, .18);
+  }
+  .side-panel {
+    display: flex; position: fixed; top: 0; right: 0; bottom: 0;
+    width: 82vw; max-width: 320px; z-index: 70;
+    transform: translateX(105%); visibility: hidden;
+    transition: transform .25s ease, visibility .25s;
+    border-radius: 0; box-shadow: -6px 0 24px rgba(80, 55, 25, .2);
+  }
+  #screen-game.log-open .side-panel { transform: none; visibility: visible; }
+  .log-mask {
+    display: block; position: fixed; inset: 0; z-index: 65;
+    background: rgba(60, 40, 20, .35);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  #screen-game.log-open .log-mask { opacity: 1; pointer-events: auto; }
+  .log-close {
+    display: inline-block; float: right; margin: -2px 0 0;
+    padding: 2px 8px; font-size: 12px; line-height: 1.4;
+    border: none; background: transparent; color: inherit; cursor: pointer;
+  }
+}
+

@@ -1,0 +1,36 @@
+{
+  "version": "v1.3.0",
+  "bands": {
+    "S": { "low": 0.35, "high": 0.65, "mid": 0.5 },
+    "L": { "low": 0.3 }
+  },
+  "note": "S: low<0.35 / mid 0.35~0.65 / high>0.65 / belowMid<0.5 / aboveMid>=0.5 / any；L: low<0.3（少）/ high>=0.3（多）/ any。bias 只做类内权重偏置，不替代 Softmax。",
+  "cases": [
+    { "class": "normal", "role": "x", "condition": { "S": "high", "L": "any" }, "bias": { "杀": 0.15, "强杀": 0.12, "走不信": 0.1, "走水": -0.08, "自杀": -0.1 } },
+    { "class": "normal", "role": "banker", "condition": { "S": "high", "L": "any" }, "bias": { "走": -0.12, "走杀": 0.12, "全杀": 0.08, "开": 0.05 } },
+    { "class": "normal", "role": "x", "condition": { "S": "low", "L": "any" }, "bias": { "走水": 0.18, "自杀": 0.08, "杀": -0.12, "强杀": -0.12 } },
+    { "class": "normal", "role": "banker", "condition": { "S": "low", "L": "any" }, "bias": { "走": 0.12, "不开": 0.1, "开": -0.08, "走杀": -0.06 } },
+    { "class": "normal", "role": "x", "condition": { "S": "belowMid", "L": "high" }, "bias": { "杀": 0.04, "强杀": 0.03, "走不信": 0.06 } },
+    { "class": "normal", "role": "banker", "condition": { "S": "belowMid", "L": "high" }, "bias": { "开": 0.1, "走": -0.08 } },
+    { "class": "normal", "role": "x", "condition": { "S": "aboveMid", "L": "low" }, "bias": { "走水": 0.12, "杀": -0.05 } },
+    { "class": "normal", "role": "banker", "condition": { "S": "aboveMid", "L": "low" }, "bias": { "不开": 0.08, "走": 0.08 } },
+
+    { "class": "aggressive", "role": "x", "condition": { "S": "low", "L": "any" }, "bias": { "杀": 0.18, "走不信": 0.15, "强杀": 0.12, "自杀": -0.1 } },
+    { "class": "aggressive", "role": "banker", "condition": { "S": "low", "L": "any" }, "bias": { "走": -0.12, "开": 0.12, "走杀": 0.08 } },
+    { "class": "aggressive", "role": "x", "condition": { "S": "high", "L": "any" }, "bias": { "杀": 0.16, "强杀": 0.14, "走不信": 0.12 } },
+    { "class": "aggressive", "role": "banker", "condition": { "S": "high", "L": "any" }, "bias": { "走": -0.14, "全杀": 0.12, "开": 0.06 } },
+    { "class": "aggressive", "role": "x", "condition": { "S": "any", "L": "low" }, "bias": { "杀": 0.12, "走不信": 0.1 } },
+    { "class": "aggressive", "role": "banker", "condition": { "S": "any", "L": "low" }, "bias": { "开": 0.1, "走": -0.08 } },
+    { "class": "aggressive", "role": "x", "condition": { "S": "any", "L": "high" }, "bias": { "杀": 0.1, "强杀": 0.1, "走不信": 0.1 } },
+    { "class": "aggressive", "role": "banker", "condition": { "S": "any", "L": "high" }, "bias": { "开": 0.08, "走": -0.08 } },
+
+    { "class": "conservative", "role": "x", "condition": { "S": "low", "L": "any" }, "bias": { "走水": 0.2, "自杀": 0.12, "杀": -0.12 } },
+    { "class": "conservative", "role": "banker", "condition": { "S": "low", "L": "any" }, "bias": { "走": 0.12, "不开": 0.12 } },
+    { "class": "conservative", "role": "x", "condition": { "S": "high", "L": "any" }, "bias": { "走水": 0.1, "走不信": -0.08, "强杀": -0.08 } },
+    { "class": "conservative", "role": "banker", "condition": { "S": "high", "L": "any" }, "bias": { "不开": 0.08, "走": 0.08 } },
+    { "class": "conservative", "role": "x", "condition": { "S": "any", "L": "low" }, "bias": { "自杀": 0.12, "走水": 0.12 } },
+    { "class": "conservative", "role": "banker", "condition": { "S": "any", "L": "low" }, "bias": { "不开": 0.1, "走": 0.1 } },
+    { "class": "conservative", "role": "x", "condition": { "S": "any", "L": "high" }, "bias": { "走水": 0.14, "走不信": -0.06 } },
+    { "class": "conservative", "role": "banker", "condition": { "S": "any", "L": "high" }, "bias": { "不开": 0.1 } }
+  ]
+}
